@@ -18,7 +18,7 @@ The first thing you need to do is to install the snap image with microServiceBus
 
 ### Installation Guide
 First you need to make sure that your computer allows network sharing, under properties of your network. Add the connection to the gateway. Then log in to the gateway using:
-`ssh admin@"Gatewayip"`
+`ssh admin@[Device IP Address] # Default password 'admin'`
 How to do initial setup from base image Ubuntu Core:
 
 1. #### **Install Classic snap**
@@ -103,6 +103,9 @@ sudo snap run --shell microservicebus-node
 # Start tail of syslog with specific search criteria
 # Change last word (mSB:) to whatever suits you
 sudo tail -f /var/log/syslog | grep --line-buffered mSB:
+
+# List everything form the log related to a PID:
+sudo grep '\[PID\]' /var/log/syslog*
 
 # List information about the device, ex. how to get the imei number
 sudo mmcli -m 0
