@@ -18,6 +18,7 @@ The first thing you need to do is to install the snap image with microServiceBus
 
 ### Installation Guide
 First you need to make sure that your computer allows network sharing, under properties of your network. Add the connection to the gateway. Then log in to the gateway using:
+
 `ssh admin@[Device IP Address] # Default password 'admin'`
 How to do initial setup from base image Ubuntu Core:
 
@@ -37,7 +38,7 @@ How to do initial setup from base image Ubuntu Core:
 
    Copy the snap image using WinSCP (or software of choice) to the microServiceBus folder on the node. Download the image from: [microServiceBus on GitHub](https://github.com/qbranch-code/microservicebus-node/tree/master/snap)
 
-4. #### **Enable GSM network**
+4. #### **Enable GSM network** (if applicable)
 
    Enable the GSM network for 3G/4G use with the following commands:
    (Change apn "m2m.tele2.com"  to appropiate carrier settings)
@@ -76,6 +77,39 @@ How to do initial setup from base image Ubuntu Core:
    Don't forget to create the node and add the IMEI number under properties on microservicebus.com.
    It usually takes some time when the service starts the first time before you see the node connected in microservicebus.com. 
 
+6. #### **Manually initialize mSB Node (optional)**
+   _Only needed if device does not have an IMEI identifier, i.e. communicating via Ethernet only_
+
+   Create node via **mSB.com** -> **[NODES](https://microservicebus.com/Nodes)** -> **CREATE NEW NODE** (this step is optional. If no node name is provided a name will be generated for you)
+
+   Next, generate a _CODE_ by simply pressing the **CODE** button at the bottom on the Nodes page at **mSB.com**.
+
+   Now use this information when manually initializing the snap.
+   ```
+   # First we need to stop the service running.
+   sudo systemctl stop snap.microservicebus-node.microservicebus-node.service
+
+   # Start the mSB node via the snap's sub-command 'init' and make sure no errors are present in the output.
+   admin@B0SSB99:~$ sudo microservicebus-node.init -c CODE -n NODENAME
+   ```
+   
+   Watch for the output:
+   ```
+   mSB: Successfully created node: NODENAME
+   mSB: Signing in...
+   mSB: Sign in complete...
+   ```
+
+   to determine when the node is done initializing.
+
+   Now we can safetly exit from the mSB node by pressing **CTRL+C** once. And let application close down (sometimes you may need to press 'Enter' to see original *nix prompt.
+
+   And we're now all set to start the service again.
+   ```
+   # Start the mSB node service again.
+   sudo systemctl start snap.microservicebus-node.microservicebus-node.service
+   ```
+
 6. #### **Change admin password**
 
    Change the admin password on the node to something secure. At least 10 characters with upper and lower case letters and special symbols. Change the password on the node with: 
@@ -110,6 +144,6 @@ sudo grep '\[PID\]' /var/log/syslog*
 #Change the serial port protocol to rs485
 sudo dcc.cctk --serial1=rs485
 
-# List information about the device, ex. how to get the imei number
+# List information about the device, ex. how to get the IMEI number
 sudo mmcli -m 0
 ```
