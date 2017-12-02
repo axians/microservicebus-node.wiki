@@ -67,7 +67,9 @@ How to do initial setup from base image Ubuntu Core:
    Now you can run following command to check the status of the microServiceBus service:
 
    `sudo systemctl status -l snap.microservicebus-node.microservicebus-node`
+
    or
+
    `sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f`
 
    You can also start and stop with following commands:
