@@ -67,6 +67,8 @@ How to do initial setup from base image Ubuntu Core:
    Now you can run following command to check the status of the microServiceBus service:
 
    `sudo systemctl status -l snap.microservicebus-node.microservicebus-node`
+   or
+   `sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f`
 
    You can also start and stop with following commands:
    ```
@@ -137,6 +139,8 @@ sudo snap run --shell microservicebus-node
 # Start tail of syslog with specific search criteria
 # Change last word (mSB:) to whatever suits you
 sudo tail -f /var/log/syslog | grep --line-buffered mSB:
+# or
+sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f
 
 # List everything form the log related to a PID:
 sudo grep '\[PID\]' /var/log/syslog*
