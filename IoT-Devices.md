@@ -36,7 +36,7 @@ How to do initial setup from base image Ubuntu Core:
 
 3. #### **Copy microServiceBus snap image**
 
-   Copy the snap image using WinSCP (or software of choice) to the microServiceBus folder on the node. Download the image from: [microServiceBus on GitHub](https://github.com/qbranch-code/microservicebus-node/tree/master/snap)
+   Copy the snap image (.snap file) using WinSCP (or software of choice) to the microServiceBus folder on the node.
 
 4. #### **Enable GSM network** (if applicable)
 
