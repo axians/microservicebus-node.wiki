@@ -144,6 +144,9 @@ sudo tail -f /var/log/syslog | grep --line-buffered mSB:
 # or
 sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f
 
+# List everything related to mSB between time slots:
+sudo journalctl --since "2018-01-28 01:00" --until "2018-01-28 01:59" -u snap.microservicebus-node.microservicebus-node --no-pager >/home/admin/journal.log
+
 # List everything form the log related to a PID:
 sudo grep '\[PID\]' /var/log/syslog*
 
