@@ -54,17 +54,11 @@ How to do initial setup from base image Ubuntu Core:
 
 5. #### **Install snap image**
 
-   First you need to enter classic mode:
-
-   `sudo classic`
-   
    Now you are ready to intall the microServiceBus Snap, go to the installation folder where you copied the snap to. And run following:
 
    `sudo snap install *.snap --devmode`
-   
-   Exit classic mode: `exit`
-
-   Now you can run following command to check the status of the microServiceBus service:
+  
+ Now you can run following command to check the status of the microServiceBus service:
 
    `sudo systemctl status -l snap.microservicebus-node.microservicebus-node`
 
