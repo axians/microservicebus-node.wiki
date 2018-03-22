@@ -32,7 +32,7 @@ How to do initial setup from base image Ubuntu Core:
 
    Create a installation folder for microServiceBus agent in user home folder:
 
-   `mkdir microServiceBus`
+   `mkdir ~/microServiceBus`
 
 3. #### **Copy microServiceBus snap image**
 
@@ -54,8 +54,8 @@ How to do initial setup from base image Ubuntu Core:
 
 5. #### **Install snap image**
 
-   Now you are ready to intall the microServiceBus Snap, go to the installation folder where you copied the snap to. And run following:
-
+   Now you are ready to install the microServiceBus Snap, go to the installation folder where you copied the snap to. And run following:
+   `cd ~/microServiceBus`
    `sudo snap install *.snap --devmode`
   
  Now you can run following command to check the status of the microServiceBus service:
