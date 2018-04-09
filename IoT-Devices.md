@@ -22,7 +22,7 @@ First you need to make sure that your computer allows network sharing, under pro
 `ssh admin@[Device IP Address] # Default password 'admin'`
 How to do initial setup from base image Ubuntu Core:
 
-1. #### **Install Classic snap**
+<!-- 1. #### **Install Classic snap**
 
    Install classic snap with following command:
 
@@ -36,9 +36,9 @@ How to do initial setup from base image Ubuntu Core:
 
 3. #### **Copy microServiceBus snap image**
 
-   Copy the snap [image](https://microservicebusstorage.blob.core.windows.net/snaps/microservicebus-node_1.11_amd64.snap) (.snap file) using WinSCP (or software of choice) to the microServiceBus folder on the node.
+   Copy the snap [image](https://microservicebusstorage.blob.core.windows.net/snaps/microservicebus-node_1.11_amd64.snap) (.snap file) using WinSCP (or software of choice) to the microServiceBus folder on the node. -->
 
-4. #### **Enable GSM network** (if applicable)
+1. #### **Enable GSM network** (if applicable)
 
    Enable the GSM network for 3G/4G use with the following commands:
    (Change apn "m2m.tele2.com"  to appropiate carrier settings)
@@ -49,29 +49,58 @@ How to do initial setup from base image Ubuntu Core:
 
    # Check status by running:
    network-manager.nmcli -s con show GSMMSB
-
    ```
 
-5. #### **Install snap image**
+2. #### **Install snap image**
 
-   Now you are ready to install the microServiceBus Snap, go to the installation folder where you copied the snap to. And run following:
-   `cd ~/microServiceBus`
-   `sudo snap install *.snap --devmode`
+   Now you are ready to install the microServiceBus snap. Run the following:
+
+   `sudo snap install --beta microservicebus-node`
+
+
+3. #### **Check snap status**
   
- Now you can run following command to check the status of the microServiceBus service:
+   Now you can run following command to check the status of the microServiceBus service:
 
-   `sudo systemctl status -l snap.microservicebus-node.microservicebus-node`
+   `systemctl status -l snap.microservicebus-node.microservicebus-node`
 
-   or
+   or, to tail the latest logs:
 
    `sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f`
 
-   You can also start and stop with following commands:
+4. #### **Manual sign-in (only applicable in rare cases)**
+   If no automatic sign-in is being done via IMEI you can manually enroll the device in an organisation by providing a **code**.
+
+   `$ sudo su -`
+
+   `# microservicebus-node.init -c CODEHERE -n NODENAME -env customer1.microservicebus.com # where -env is only needed if private/self hosting is being used`
+
+   After successful init/login and snap **microservicebus-node** needs to be restarted.
+   `snap restart microservicebus-node`
+
+   Watch for the output:
+   ```
+   mSB: Successfully created node: NODENAME
+   mSB: Signing in...
+   mSB: Sign in complete...
+   ```
+
+   to determine when the node is done initializing.
+
+   Now we can safetly exit from the mSB node by pressing **CTRL+C** once. And let application close down (sometimes you may need to press 'Enter' to see original *nix prompt.
+
+   And we're now all set to start the service again.
+   ```
+   # Restart the snap
+   snap restart microservicebus-node
+   ```
+
+<!--   You can also start and stop with following commands:
    ```
    sudo systemctl stop snap.microservicebus-node.microservicebus-node.service
    sudo systemctl start snap.microservicebus-node.microservicebus-node.service
    ```
-   
+
    Don't forget to create the node and add the IMEI number under properties on microservicebus.com.
    It usually takes some time when the service starts the first time before you see the node connected in microservicebus.com. 
 
@@ -90,23 +119,8 @@ How to do initial setup from base image Ubuntu Core:
    # Start the mSB node via the snap's sub-command 'init' and make sure no errors are present in the output.
    admin@B0SSB99:~$ sudo microservicebus-node.init -c CODE -n NODENAME
    ```
-   
-   Watch for the output:
-   ```
-   mSB: Successfully created node: NODENAME
-   mSB: Signing in...
-   mSB: Sign in complete...
-   ```
+      -->
 
-   to determine when the node is done initializing.
-
-   Now we can safetly exit from the mSB node by pressing **CTRL+C** once. And let application close down (sometimes you may need to press 'Enter' to see original *nix prompt.
-
-   And we're now all set to start the service again.
-   ```
-   # Start the mSB node service again.
-   sudo systemctl start snap.microservicebus-node.microservicebus-node.service
-   ```
 
 6. #### **Change admin password**
 
