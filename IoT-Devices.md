@@ -133,12 +133,15 @@ How to do initial setup from base image Ubuntu Core:
    (note that only the owner of the orginacatizion on microservicebus.com can save the password)
 
 7. #### **Synchronize time**
+
    ```
    snap install ntpcontrol --edge
    snap connect ntpcontrol:timeserver-control
    sudo reboot
    ```
    
+   The default max time between sync occations is 2048 seconds (~ approx 30 minutes).
+
 
 ### Ubuntu Core commands
 Useful commands to use in Ubuntu Core, for more efficient debuging: 
