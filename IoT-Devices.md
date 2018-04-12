@@ -55,7 +55,9 @@ How to do initial setup from base image Ubuntu Core:
 
    Now you are ready to install the microServiceBus snap. Run the following:
 
-   `sudo snap install --beta microservicebus-node`
+   `sudo snap install microservicebus-node` (--beta if you're a gambler)
+
+   `snap connect microservicebus-node:modem-manager modem-manager:service`
 
 
 3. #### **Check snap status**
@@ -147,6 +149,8 @@ How to do initial setup from base image Ubuntu Core:
 Useful commands to use in Ubuntu Core, for more efficient debuging: 
 ```
 # Start new snap shell
+sudo su - 
+
 sudo snap run --shell microservicebus-node
 
 # Start tail of syslog with specific search criteria
