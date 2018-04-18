@@ -22,22 +22,6 @@ First you need to make sure that your computer allows network sharing, under pro
 `ssh admin@[Device IP Address] # Default password 'admin'`
 How to do initial setup from base image Ubuntu Core:
 
-<!-- 1. #### **Install Classic snap**
-
-   Install classic snap with following command:
-
-   `sudo snap install --beta --devmode classic`
-
-2. #### **Create installation folder**
-
-   Create a installation folder for microServiceBus agent in user home folder:
-
-   `mkdir ~/microServiceBus`
-
-3. #### **Copy microServiceBus snap image**
-
-   Copy the snap [image](https://microservicebusstorage.blob.core.windows.net/snaps/microservicebus-node_1.11_amd64.snap) (.snap file) using WinSCP (or software of choice) to the microServiceBus folder on the node. -->
-
 1. #### **Enable GSM network** (if applicable)
 
    Enable the GSM network for 3G/4G use with the following commands:
@@ -54,11 +38,8 @@ How to do initial setup from base image Ubuntu Core:
 2. #### **Install snap image**
 
    Now you are ready to install the microServiceBus snap. Run the following:
-
-   `sudo snap install microservicebus-node` (--beta if you're a gambler)
-
-   `snap connect microservicebus-node:modem-manager modem-manager:service`
-
+   Append the '--beta ' before "install" below if you're running a non-production site and want some early updates of microservicebus-node module)
+   `sudo snap install microservicebus-node; snap connect microservicebus-node:modem-manager modem-manager:service`
 
 3. #### **Check snap status**
   
