@@ -126,6 +126,11 @@ How to do initial setup from base image Ubuntu Core:
    
    The default max time between sync occations is 2048 seconds (~ approx 30 minutes).
 
+### Installing and using developer tools
+Ubuntu Core provides a read-only file system; that doesn't let you install deb packages. Installing the "classic" snap creates a classic Ubuntu environment for you to use on the device.
+```
+snap install classic --edge --devmode
+```
 
 ### Ubuntu Core commands
 Useful commands to use in Ubuntu Core, for more efficient debuging: 
