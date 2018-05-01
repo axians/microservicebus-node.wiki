@@ -40,8 +40,8 @@ How to do initial setup from base image Ubuntu Core:
    Now you are ready to install the microServiceBus snap. Run the following:
    Append the '--beta ' before "install" below if you're running a non-production site and want some early updates of microservicebus-node module)
 
-   `snap install microservicebus-node; snap connect microservicebus-node:modem-manager modem-manager:service; snap connect microservicebus-node:network-observe :network-observe`
-
+`snap install microservicebus-node; snap connect microservicebus-node:modem-manager modem-manager:service; snap connect microservicebus-node:network-observe :network-observe; snap connect microservicebus-node:serial-port caracalla:ttys4; snap connect microservicebus-node:serial-port caracalla:ttys5`
+   
 3. #### **Check snap status**
   
    Now you can run following command to check the status of the microServiceBus service:
