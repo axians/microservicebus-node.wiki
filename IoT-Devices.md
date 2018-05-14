@@ -157,4 +157,8 @@ sudo dcc.cctk --serial1=rs485
 
 # List information about the device, ex. how to get the IMEI number
 sudo mmcli -m 0
+
+# Sniff serial port data
+## Connect the TX port (pin 3 on Dell) on the RS port to the RX on the other serial port (pin 2), and run the following command:
+od -x < [Secondary RS port]  
 ```
