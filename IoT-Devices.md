@@ -55,9 +55,7 @@ How to do initial setup from base image Ubuntu Core:
 4. #### **Manual sign-in (only applicable in rare cases)**
    If no automatic sign-in is being done via IMEI you can manually enroll the device in an organisation by providing a **code**.
 
-   `$ sudo su -`
-
-   `# microservicebus-node.init -c CODEHERE -n NODENAME -env customer1.microservicebus.com # where -env is only needed if private/self hosting is being used`
+   `# sudo -n microservicebus-node.init -c CODEHERE -n NODENAME -env customer1.microservicebus.com # where -env is only needed if private/self hosting is being used`
 
    After successful init/login and snap **microservicebus-node** needs to be restarted.
    `snap restart microservicebus-node`
@@ -101,7 +99,7 @@ How to do initial setup from base image Ubuntu Core:
    sudo systemctl stop snap.microservicebus-node.microservicebus-node.service
 
    # Start the mSB node via the snap's sub-command 'init' and make sure no errors are present in the output.
-   admin@B0SSB99:~$ sudo microservicebus-node.init -c CODE -n NODENAME
+   admin@B0SSBXX:~$ sudo -n microservicebus-node.init -c CODE -n NODENAME
    ```
       -->
 
