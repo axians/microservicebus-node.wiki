@@ -1,4 +1,3 @@
-# Run Nodes in docker containers for test
 These instructions is suited for running a bunch of nodes in separate containers.
 
 ## Create a docker file
