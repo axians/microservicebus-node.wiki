@@ -7,7 +7,6 @@ FROM node:8
 RUN npm install microservicebus-node
 COPY entrypoint.sh /
 ENTRYPOINT ["/entrypoint.sh"]
-root@microServiceBus-gccBuild:/home/msbadmin/mikael/docker#
 ```
 2. Create a file called "entrypoint.sh" with the following content:
 ```
@@ -19,7 +18,7 @@ node start -c $1 -n $2
 ```
 3. Create a docker image:
 ```
-docker build -t msb
+docker build -t msb .
 ```
 4. Create your node and generate a code
 5. Create a node container:
