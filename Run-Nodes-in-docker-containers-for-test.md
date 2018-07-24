@@ -16,7 +16,7 @@ echo "$1"
 cd node_modules/microservicebus-node
 node start -c $1 -n $2
 ```
-3. Create a docker image:
+3. Create a docker image (I had to set "chmod -R 777 ." on whole folder before this step):
 ```
 docker build -t msb .
 ```
