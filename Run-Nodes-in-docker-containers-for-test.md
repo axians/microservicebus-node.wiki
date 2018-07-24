@@ -41,4 +41,8 @@ docker start node-00001
 # Start all containers:
 docker start $(docker ps -a -q)
 ```
+8. To start container i bash:
+```
+docker run --entrypoint /bin/bash -i -t msb
+```
 
