@@ -20,7 +20,7 @@ when the file is created run:
 ```
 chmod +x entrypoint.sh
 ```
-3. Create a docker image (I had to set "chmod -R 777 ." on whole folder before this step):
+3. Create a docker image:
 ```
 docker build -t msb .
 ```
