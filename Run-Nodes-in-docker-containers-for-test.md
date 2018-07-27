@@ -53,7 +53,11 @@ docker run --entrypoint /bin/bash -i -t msb
 ## Tool tip
 Random commands that is good to know: 
 
-Start containers that is NOT running and has a specific name. Use numbers in [ ] to fine grain what nodes you want to start.
+Start containers that is NOT running and has a specific name. Use numbers in [ ] to fine grain what nodes you want to start:
 ``` 
 sudo docker start $(sudo docker container ls -q --filter status=exited --filter name=node-001[3-5])
+```
+View CPU/MEM stats of specific containers:
+```
+sudo docker stats $(sudo docker ps -q -f name=node-002) --no-stream 
 ```
