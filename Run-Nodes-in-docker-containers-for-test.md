@@ -61,3 +61,7 @@ View CPU/MEM stats of specific containers:
 ```
 sudo docker stats $(sudo docker ps -q -f name=node-002) --no-stream 
 ```
+Attach with bash to an existing started container:
+```
+docker exec -i -t node-00001 /bin/bash
+```
