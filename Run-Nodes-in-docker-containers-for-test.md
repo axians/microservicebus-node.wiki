@@ -38,6 +38,14 @@ docker stop node-00001
 # Stop all containers:
 docker stop $(docker ps -q)
 ```
+# Start 100 at the time:
+```
+docker stop $(sudo docker container ls -q --filter status=exited --filter name=node-000[0-9])
+docker stop $(sudo docker container ls -q --filter status=exited --filter name=node-001[0-9])
+docker stop $(sudo docker container ls -q --filter status=exited --filter name=node-002[0-9])
+docker stop $(sudo docker container ls -q --filter status=exited --filter name=node-003[0-9])
+```
+
 7. To start the container:
 ```
 docker start node-00001
@@ -45,6 +53,14 @@ docker start node-00001
 # Start all containers:
 docker start $(docker ps -a -q)
 ```
+# Start 100 at the time:
+```
+docker start $(sudo docker container ls -q -a --filter status=exited --filter name=node-000[0-9])
+docker start $(sudo docker container ls -q -a --filter status=exited --filter name=node-001[0-9])
+docker start $(sudo docker container ls -q -a --filter status=exited --filter name=node-002[0-9])
+docker start $(sudo docker container ls -q -a --filter status=exited --filter name=node-003[0-9])
+```
+
 8. To start container i bash:
 ```
 docker run --entrypoint /bin/bash -i -t msb
