@@ -153,6 +153,9 @@ sudo grep '\[PID\]' /var/log/syslog*
 #Change the serial port protocol to rs485
 sudo dcc.cctk --serial1=rs485
 
+#Add a static ip connection
+nmcli con add type ethernet con-name ethernet ifname eth0 ip4 10.0.0.3/24
+
 # List information about the device, ex. how to get the IMEI number
 sudo mmcli -m 0
 
