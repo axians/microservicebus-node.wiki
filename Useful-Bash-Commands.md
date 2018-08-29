@@ -1,1 +1,1 @@
-hej
+# Some commands to help locating faults on the node
