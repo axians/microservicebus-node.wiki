@@ -1,3 +1,4 @@
+### Using LESS
 ```
    # On a SSH-session
    ## Look at syslogs
@@ -11,4 +12,11 @@
    scp [user]@[hostname]:/var/syslog/syslog.1 /[destination]
 ```
 
-[For "people" who forget all Less commands](https://gist.github.com/glnds/8862214)
+[For more Less commands](https://gist.github.com/glnds/8862214)
+
+### Use this when you need to use the ethernet plug to connect to a meter such as MBus TCP:
+```
+nmcli con mod 'Wired connection 1' ipv4.addresses 192.168.0.10/24
+nmcli con mod 'Wired connection 1' ipv4.method manual
+nmcli con up 'Wired connection 1'
+```
