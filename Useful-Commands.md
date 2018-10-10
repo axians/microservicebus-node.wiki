@@ -16,7 +16,7 @@
 
 ### Use this when you need to use the ethernet plug to connect to a meter such as MBus TCP:
 ```
-nmcli con mod 'Wired connection 1' ipv4.addresses 192.168.0.10/24
+nmcli con mod 'Wired connection 1' ipv4.addresses 10.0.0.2/24
 nmcli con mod 'Wired connection 1' ipv4.method manual
 nmcli con up 'Wired connection 1'
 ```
