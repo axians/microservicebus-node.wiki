@@ -20,3 +20,26 @@ nmcli con mod 'Wired connection 1' ipv4.addresses 10.0.0.2/24
 nmcli con mod 'Wired connection 1' ipv4.method manual
 nmcli con up 'Wired connection 1'
 ```
+
+### Factory reset
+First check which partition is used for bootloader:
+```
+admin@9QMW802:~$ efibootmgr
+BootCurrent: 000A
+Timeout: 1 seconds
+BootOrder: 000A,0000,0006,0007
+Boot0000* factory_restore
+Boot0006* IP4 Realtek PCIe FE Family Controller
+Boot0007* IP6 Realtek PCIe FE Family Controller
+Boot000A* snappy_ubuntu_core
+```
+In the sample above the bootloader is at address 0 (factory_restore)
+
+Next set the factory_restore partition to be used on startup:
+```
+sudo efibootmgr -n 0
+```
+Last step reboot:
+```
+sudo reboot
+```
