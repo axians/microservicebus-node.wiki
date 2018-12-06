@@ -131,7 +131,7 @@ How to do initial setup from base image Ubuntu Core:
    #Change setting to 232 or 485
  ```
    sudo dcc.cctk --serial1=rs485
-sudo dcc.cctk --serial1=rs232
+   sudo dcc.cctk --serial1=rs232
    ```
 
 ### Installing and using developer tools
