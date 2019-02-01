@@ -14,6 +14,7 @@ ENTRYPOINT ["/entrypoint.sh"]
 echo "$1"
 
 cd node_modules/microservicebus-node
+export NODE_PATH=/usr/local/lib/node_modules
 node start -c $1 -n $2
 ```
 when the file is created run: 
