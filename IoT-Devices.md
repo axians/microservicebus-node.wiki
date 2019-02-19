@@ -28,8 +28,8 @@ How to do initial setup from base image Ubuntu Core:
    (Change apn "m2m.tele2.com"  to appropiate carrier settings)
    ```
    # Enable GSM network:
-   sudo network-manager.nmcli con add type gsm ifname cdc-wdm0 con-name GSMMSB apn m2m.tele2.com
-   sudo network-manager.nmcli con up GSMMSB
+   nmcli con add type gsm ifname cdc-wdm0 con-name GSMMSB apn m2m.tele2.com
+   nmcli con up GSMMSB
 
    # Check status by running:
    network-manager.nmcli -s con show GSMMSB
