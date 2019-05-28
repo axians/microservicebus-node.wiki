@@ -133,6 +133,20 @@ How to do initial setup from base image Ubuntu Core:
    sudo dcc.cctk --serial1=rs485
    sudo dcc.cctk --serial1=rs232
    ```
+9. #### **Disable USB ports (DELL) (Optional)**
+```
+sudo dcc.cctk --usbport00=disable
+sudo dcc.cctk --usbport01=disable
+```
+You can check the USB status using
+```
+sudo dcc.cctk --usbport01
+```
+If the USB ports are disabled, also you will not be able to boot from them.
+```
+$sudo dcc.cctk bootorder
+```
+
 
 ### Installing and using developer tools
 Ubuntu Core provides a read-only file system; that doesn't let you install deb packages. Installing the "classic" snap creates a classic Ubuntu environment for you to use on the device.
