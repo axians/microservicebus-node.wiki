@@ -37,28 +37,39 @@ How to do initial setup from base image Ubuntu Core:
 
 2. #### **Install snap image**
 
-   Now you are ready to install the microServiceBus snap. Run the following:
-   Append the '--beta ' before "install" below if you're running a non-production site and want some early updates of microservicebus-node module)
+    Now you are ready to install the microServiceBus snap. Run the following:
+    Append the '--beta ' before "install" below if you're running a non-production site and want some early updates of microservicebus-node module)
 
-`snap install microservicebus-node --devmode; snap connect microservicebus-node:modem-manager modem-manager:service; snap connect microservicebus-node:network-observe :network-observe; snap connect microservicebus-node:serial-port caracalla:ttys4; snap connect microservicebus-node:serial-port caracalla:ttys5; snap connect microservicebus-node:serial-port caracalla:ttyxrusb0; snap connect microservicebus-node:serial-port caracalla:ttyxrusb1; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio0; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio1; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio2; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio3; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio4; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio5; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio6; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio7; snap connect microservicebus-node:socket-plug microservicebus-dam:socket-slot`
+    ```bash
+    snap install microservicebus-node --devmode; snap connect microservicebus-node:modem-manager modem-manager:service; snap connect microservicebus-node:network-observe :network-observe; snap connect microservicebus-node:serial-port caracalla:ttys4; snap connect microservicebus-node:serial-port caracalla:ttys5; snap connect microservicebus-node:serial-port caracalla:ttyxrusb0; snap connect microservicebus-node:serial-port caracalla:ttyxrusb1; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio0; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio1; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio2; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio3; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio4; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio5; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio6; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio7; snap connect microservicebus-node:socket-plug microservicebus-dam:socket-slot
+    ```
    
 3. #### **Check snap status**
   
    Now you can run following command to check the status of the microServiceBus service:
 
-   `systemctl status -l snap.microservicebus-node.microservicebus-node`
+   ```bash
+   systemctl status -l snap.microservicebus-node.microservicebus-node
+   ```
 
    or, to tail the latest logs:
 
-   `sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f`
+   ```bash
+   sudo journalctl -u snap.microservicebus-node.microservicebus-node -n100 -f
+   ```
 
 4. #### **Manual sign-in (only applicable in rare cases)**
    If no automatic sign-in is being done via IMEI you can manually enroll the device in an organisation by providing a **code**.
 
-   `# sudo -n microservicebus-node.init -c CODEHERE -n NODENAME -env customer1.microservicebus.com # where -env is only needed if private/self hosting is being used`
+   ```bash
+   sudo -n microservicebus-node.init -c CODEHERE -n NODENAME -env customer1.microservicebus.com 
+   # where -env is only needed if private/self hosting is being used
+   ```
 
    After successful init/login and snap **microservicebus-node** needs to be restarted.
-   `snap restart microservicebus-node`
+   ```bash
+   snap restart microservicebus-node
+   ```
 
    Watch for the output:
    ```
@@ -108,7 +119,7 @@ How to do initial setup from base image Ubuntu Core:
 
    Change the admin password on the node to something secure. At least 10 characters with upper and lower case letters and special symbols. Change the password on the node with: 
 
-   ```
+   ```bash
    passwd
    ```
    Then add the password under node preferences on the node page on microservicebus.com.
@@ -123,6 +134,7 @@ How to do initial setup from base image Ubuntu Core:
    ```
    
    The default max time between sync occations is 2048 seconds (~ approx 30 minutes).
+
 8. #### **Check serial ports (both 1 and 2) settings and adapt to the desired setting**
    #Check setting
    ```
@@ -134,22 +146,47 @@ How to do initial setup from base image Ubuntu Core:
    sudo dcc.cctk --serial1=rs232
    ```
 9. #### **Disable USB ports (DELL) (Optional)**
-```
-sudo dcc.cctk --usbport00=disable
-sudo dcc.cctk --usbport01=disable
-```
-You can check the USB status using
-```
-sudo dcc.cctk --usbport01
-```
-If the USB ports are disabled, also you will not be able to boot from them.
-```
-$sudo dcc.cctk bootorder
-```
+    ```
+    sudo dcc.cctk --usbport00=disable
+    sudo dcc.cctk --usbport01=disable
+    ```
+    You can check the USB status using
+    ```
+    sudo dcc.cctk --usbport01
+    ```
+    If the USB ports are disabled, also you will not be able to boot from them.
+    ```
+    $sudo dcc.cctk bootorder
+    ```
+10. Set max login attempts policy
 
+    Add the following firewall rules
+    ```bash
+    sudo iptables -N SSHATTACK
+    sudo iptables -A SSHATTACK -j LOG --log-prefix "Possible SSH attack! " --log-level 7
+    sudo iptables -A SSHATTACK -j DROP
+    ```
+
+    Block each IP address for 120 seconds which establishes more than three connections within 120 seconds. In case of the fourth connection attempt, the request gets delegated to the SSHATTACK chain, which is responsible for logging the possible ssh attack and finally drops the request.
+
+    ```bash
+    sudo iptables -A INPUT -i eth0 -p tcp -m state --dport 22 --state NEW -m recent --set
+    sudo iptables -A INPUT -i eth0 -p tcp -m state --dport 22 --state NEW -m recent --update --seconds 120 --hitcount 4 -j SSHATTACK
+    ```
+
+11. Install microserviecbus-dam
+
+    The DAM service is used to dynamically control user access to gateways. In short it polls device access information from mSB Device API (/api/nodes/{id}/access) and creates/removes user accounts on the device. These individual user/admin accounts are being used mainly by SSH.
+
+    [For more information about msb-dam](https://github.com/axians/microServiceBus-dam)
+
+    ```bash
+    snap install microservicebus-dam --beta --devmode; snap connect microservicebus-dam:account-control; snap connect microservicebus-dam:hardware-observe
+    ```
 
 ### Installing and using developer tools
 Ubuntu Core provides a read-only file system; that doesn't let you install deb packages. Installing the "classic" snap creates a classic Ubuntu environment for you to use on the device.
+
 ```
 snap install classic --edge --devmode
 ```
