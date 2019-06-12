@@ -136,11 +136,12 @@ How to do initial setup from base image Ubuntu Core:
    The default max time between sync occations is 2048 seconds (~ approx 30 minutes).
 
 8. #### **Check serial ports (both 1 and 2) settings and adapt to the desired setting**
-   #Check setting
+
+   ##### Check setting
    ```
    sudo dcc.cctk --serial1
    ```
-   #Change setting to 232 or 485
+   ##### Change setting to 232 or 485
    ```
    sudo dcc.cctk --serial1=rs485
    sudo dcc.cctk --serial1=rs232
