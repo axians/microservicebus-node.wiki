@@ -41,7 +41,22 @@ How to do initial setup from base image Ubuntu Core:
     Append the '--beta ' before "install" below if you're running a non-production site and want some early updates of microservicebus-node module)
 
     ```bash
-    snap install microservicebus-node --devmode; snap connect microservicebus-node:modem-manager modem-manager:service; snap connect microservicebus-node:network-observe :network-observe; snap connect microservicebus-node:serial-port caracalla:ttys4; snap connect microservicebus-node:serial-port caracalla:ttys5; snap connect microservicebus-node:serial-port caracalla:ttyxrusb0; snap connect microservicebus-node:serial-port caracalla:ttyxrusb1; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio0; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio1; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio2; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio3; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio4; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio5; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio6; snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio7; snap connect microservicebus-node:socket-plug microservicebus-dam:socket-slot
+    snap install microservicebus-node --devmode; 
+    snap connect microservicebus-node:modem-manager modem-manager:service; 
+    snap connect microservicebus-node:network-observe :network-observe; 
+    snap connect microservicebus-node:serial-port caracalla:ttys4; 
+    snap connect microservicebus-node:serial-port caracalla:ttys5; 
+    snap connect microservicebus-node:serial-port caracalla:ttyxrusb0; 
+    snap connect microservicebus-node:serial-port caracalla:ttyxrusb1; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio0; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio1; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio2; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio3; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio4; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio5; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio6; 
+    snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio7; 
+    snap connect microservicebus-node:socket-plug microservicebus-dam:socket-slot
     ```
    
 3. #### **Check snap status**
