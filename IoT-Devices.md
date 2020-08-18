@@ -58,6 +58,10 @@ How to do initial setup from base image Ubuntu Core:
     snap connect microservicebus-node:gpio caracalla:gpa-sku-gpio7; 
     snap connect microservicebus-node:socket-plug microservicebus-dam:socket-slot
     ```
+Optional docker plug:
+```
+snap connect microservicebus-node:docker docker:docker-daemon
+```
    
 3. #### **Check snap status**
   
