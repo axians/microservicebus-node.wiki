@@ -178,22 +178,6 @@ snap connect microservicebus-node:docker docker:docker-daemon
     ```
     $sudo dcc.cctk bootorder
     ```
-10. Set max login attempts policy
-
-    Add the following firewall rules
-    ```bash
-    sudo iptables -N SSHATTACK
-    sudo iptables -A SSHATTACK -j LOG --log-prefix "Possible SSH attack! " --log-level 7
-    sudo iptables -A SSHATTACK -j DROP
-    ```
-
-    Block each IP address for 120 seconds which establishes more than three connections within 120 seconds. In case of the fourth connection attempt, the request gets delegated to the SSHATTACK chain, which is responsible for logging the possible ssh attack and finally drops the request.
-
-    ```bash
-    sudo iptables -A INPUT -i eth0 -p tcp -m state --dport 22 --state NEW -m recent --set
-    sudo iptables -A INPUT -i eth0 -p tcp -m state --dport 22 --state NEW -m recent --update --seconds 120 --hitcount 4 -j SSHATTACK
-    ```
-
 11. Install microserviecbus-dam
 
     The DAM service is used to dynamically control user access to gateways. In short it polls device access information from mSB Device API (/api/nodes/{id}/access) and creates/removes user accounts on the device. These individual user/admin accounts are being used mainly by SSH.
